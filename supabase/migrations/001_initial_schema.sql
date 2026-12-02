@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS public.events (
   performer_name TEXT NOT NULL,
   performer_bio TEXT,
   venue TEXT NOT NULL DEFAULT 'VKT Hall',
-  venue_address TEXT,
+  venue_address TEXT DEFAULT 'MIT-WPU Vivekanand Auditorium Pune',
   event_date TIMESTAMPTZ NOT NULL,
   doors_open_label TEXT DEFAULT '5:45 PM IST',
   early_bird_cutoff TIMESTAMPTZ,
@@ -206,10 +206,12 @@ ALTER TABLE public.webhook_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.checkins ENABLE ROW LEVEL SECURITY;
 
 -- Profiles policies
+DROP POLICY IF EXISTS "Users can read own profile" ON public.profiles;
 CREATE POLICY "Users can read own profile"
   ON public.profiles FOR SELECT
   USING (auth.uid() = id OR public.is_admin());
 
+DROP POLICY IF EXISTS "Users can update own non-role fields" ON public.profiles;
 CREATE POLICY "Users can update own non-role fields"
   ON public.profiles FOR UPDATE
   USING (auth.uid() = id)
@@ -219,34 +221,41 @@ CREATE POLICY "Users can update own non-role fields"
   );
 
 -- Events, Seat Tiers, Seats: public read, admin write
+DROP POLICY IF EXISTS "Public can read events" ON public.events;
 CREATE POLICY "Public can read events"
   ON public.events FOR SELECT
   USING (TRUE);
 
+DROP POLICY IF EXISTS "Admins can manage events" ON public.events;
 CREATE POLICY "Admins can manage events"
   ON public.events FOR ALL
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
 
+DROP POLICY IF EXISTS "Public can read seat tiers" ON public.seat_tiers;
 CREATE POLICY "Public can read seat tiers"
   ON public.seat_tiers FOR SELECT
   USING (TRUE);
 
+DROP POLICY IF EXISTS "Admins can manage seat tiers" ON public.seat_tiers;
 CREATE POLICY "Admins can manage seat tiers"
   ON public.seat_tiers FOR ALL
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
 
+DROP POLICY IF EXISTS "Public can read seats" ON public.seats;
 CREATE POLICY "Public can read seats"
   ON public.seats FOR SELECT
   USING (TRUE);
 
+DROP POLICY IF EXISTS "Admins can manage seats" ON public.seats;
 CREATE POLICY "Admins can manage seats"
   ON public.seats FOR ALL
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
 
 -- Bookings & Booking Seats: user reads own, admin reads/manages all
+DROP POLICY IF EXISTS "Users can read own bookings" ON public.bookings;
 CREATE POLICY "Users can read own bookings"
   ON public.bookings FOR SELECT
   USING (
@@ -255,11 +264,13 @@ CREATE POLICY "Users can read own bookings"
     OR public.is_admin()
   );
 
+DROP POLICY IF EXISTS "Admins can manage bookings" ON public.bookings;
 CREATE POLICY "Admins can manage bookings"
   ON public.bookings FOR ALL
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
 
+DROP POLICY IF EXISTS "Users can read own booking seats" ON public.booking_seats;
 CREATE POLICY "Users can read own booking seats"
   ON public.booking_seats FOR SELECT
   USING (
@@ -275,10 +286,20 @@ CREATE POLICY "Users can read own booking seats"
   );
 
 -- Checkins: admin only
+DROP POLICY IF EXISTS "Admins can manage checkins" ON public.checkins;
 CREATE POLICY "Admins can manage checkins"
   ON public.checkins FOR ALL
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
+
+-- Backfill profiles for any auth.users created before this migration
+INSERT INTO public.profiles (id, email, full_name)
+SELECT
+  id,
+  email,
+  COALESCE(raw_user_meta_data->>'full_name', raw_user_meta_data->>'name', '')
+FROM auth.users
+ON CONFLICT (id) DO NOTHING;
 
 -- ============================================================================
 -- REALTIME PUBLICATION

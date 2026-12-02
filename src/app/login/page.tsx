@@ -25,7 +25,7 @@ function LoginForm() {
   async function handleSendOtp(e: React.FormEvent) {
     e.preventDefault();
     if (!configured) {
-      toast("Supabase Auth is not configured in .env.local yet.", "error");
+      toast("Supabase Auth environment variables are not configured.", "error");
       return;
     }
 
@@ -41,7 +41,7 @@ function LoginForm() {
         },
       });
       if (error) throw error;
-      toast("Magic link & 6-digit OTP sent to your email!", "success");
+      toast("Sign-in email sent! Check your inbox.", "success");
       setStep("otp");
     } catch (err) {
       toast(
@@ -138,9 +138,13 @@ function LoginForm() {
           </form>
         ) : (
           <form onSubmit={handleVerifyOtp} className="space-y-4">
+            <div className="rounded-xl bg-[#e6b85c]/10 border border-[#e6b85c]/30 p-3.5 text-xs text-zinc-200 leading-relaxed">
+              We sent a sign-in email to <strong className="text-[#f5d388]">{email}</strong>.
+              Click the <strong>Sign in</strong> link in that email to log in instantly, or enter the 6-digit OTP code below if enabled.
+            </div>
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-zinc-300">
-                Enter 6-digit OTP sent to {email}
+                6-digit OTP (optional if you click the email link)
               </label>
               <input
                 type="text"
