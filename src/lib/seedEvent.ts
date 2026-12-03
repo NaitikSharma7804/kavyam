@@ -44,7 +44,7 @@ export async function seedOrSyncEvent(supabase: SupabaseClient) {
     eventId = created.id;
   } else {
     eventId = existingEvent.id;
-    const updates: Record<string, string> = {};
+    const updates: Record<string, string | null> = {};
     if (
       !existingEvent.venue ||
       existingEvent.venue === "VKT Hall"
@@ -63,6 +63,13 @@ export async function seedOrSyncEvent(supabase: SupabaseClient) {
       existingEvent.subtitle.includes("VKT Hall")
     ) {
       updates.subtitle = DEFAULT_EVENT_CONFIG.subtitle;
+    }
+    if (
+      existingEvent.event_date &&
+      String(existingEvent.event_date).startsWith("2026-12-20")
+    ) {
+      updates.event_date = DEFAULT_EVENT_CONFIG.eventDateIso;
+      updates.early_bird_cutoff = DEFAULT_EVENT_CONFIG.earlyBirdCutoffIso;
     }
     if (Object.keys(updates).length > 0) {
       await supabase.from("events").update(updates).eq("id", eventId);

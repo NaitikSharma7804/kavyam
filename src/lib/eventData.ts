@@ -185,7 +185,9 @@ export async function getEventSnapshot(): Promise<EventSnapshot> {
 
     const totalBookable = seatList.length - blockedCount;
     const percentFilled =
-      totalBookable > 0 ? Math.round((bookedCount / totalBookable) * 100) : 0;
+      totalBookable > 0
+        ? Number(((bookedCount / totalBookable) * 100).toFixed(1))
+        : 0;
 
     const ebState = evaluateEarlyBirdState(event as EventRecord, bookedCount);
 

@@ -87,11 +87,8 @@ export function LandingClient({
     return () => clearInterval(timer);
   }, [snapshot.event.event_date]);
 
-  // Realtime live seat stats updates
+  // Realtime live seat & event stats updates + periodic expired-lock sync
   useEffect(() => {
-    if (!isSupabaseConfigured() || !snapshot.isLiveDatabase) return;
-    const supabase = createSupabaseBrowserClient();
-
     const refreshStats = async () => {
       try {
         const res = await fetch("/api/event", { cache: "no-store" });
@@ -104,8 +101,16 @@ export function LandingClient({
       }
     };
 
+    refreshStats();
+    const poll = setInterval(refreshStats, 15000);
+
+    if (!isSupabaseConfigured() || !snapshot.isLiveDatabase) {
+      return () => clearInterval(poll);
+    }
+
+    const supabase = createSupabaseBrowserClient();
     const channel = supabase
-      .channel(`home-seats-${snapshot.event.id}`)
+      .channel(`home-live-${snapshot.event.id}`)
       .on(
         "postgres_changes",
         {
@@ -118,9 +123,22 @@ export function LandingClient({
           refreshStats();
         }
       )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "events",
+          filter: `id=eq.${snapshot.event.id}`,
+        },
+        () => {
+          refreshStats();
+        }
+      )
       .subscribe();
 
     return () => {
+      clearInterval(poll);
       supabase.removeChannel(channel);
     };
   }, [snapshot.event.id, snapshot.isLiveDatabase]);

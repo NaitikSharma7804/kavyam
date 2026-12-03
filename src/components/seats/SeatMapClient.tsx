@@ -107,9 +107,28 @@ export function SeatMapClient({
     return () => clearInterval(interval);
   }, []);
 
-  // Supabase Realtime subscription on seats table
+  // Supabase Realtime subscription + periodic lock-expiry resync
   useEffect(() => {
-    if (!isSupabaseConfigured() || !snapshot.isLiveDatabase) return;
+    if (!snapshot.isLiveDatabase) return;
+
+    const refreshAll = async () => {
+      try {
+        const res = await fetch("/api/event", { cache: "no-store" });
+        if (res.ok) {
+          setSnapshot(await res.json());
+        }
+      } catch {
+        // Ignore transient network errors
+      }
+    };
+
+    refreshAll();
+    const poll = setInterval(refreshAll, 15000);
+
+    if (!isSupabaseConfigured()) {
+      return () => clearInterval(poll);
+    }
+
     const supabase = createSupabaseBrowserClient();
 
     const channel = supabase
@@ -154,7 +173,7 @@ export function SeatMapClient({
                 totalBookable,
                 percentFilled:
                   totalBookable > 0
-                    ? Math.round((bookedCount / totalBookable) * 100)
+                    ? Number(((bookedCount / totalBookable) * 100).toFixed(1))
                     : 0,
               },
             };
@@ -185,6 +204,7 @@ export function SeatMapClient({
       });
 
     return () => {
+      clearInterval(poll);
       supabase.removeChannel(channel);
     };
   }, [snapshot.event.id, snapshot.isLiveDatabase, sessionId, toast]);
