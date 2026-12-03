@@ -2,7 +2,7 @@
 
 import React, { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Loader2, Mail, ShieldCheck, Sparkles } from "lucide-react";
+import { KeyRound, Loader2, Mail, ShieldCheck, Sparkles } from "lucide-react";
 import {
   createSupabaseBrowserClient,
   isSupabaseConfigured,
@@ -15,12 +15,69 @@ function LoginForm() {
   const nextPath = searchParams.get("next") || "/bookings";
   const { toast } = useToast();
 
+  const [authMode, setAuthMode] = useState<"password" | "otp">("password");
+  const [passwordIntent, setPasswordIntent] = useState<"signin" | "signup">(
+    "signin"
+  );
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
   const [step, setStep] = useState<"email" | "otp">("email");
   const [loading, setLoading] = useState(false);
 
   const configured = isSupabaseConfigured();
+
+  async function handlePasswordAuth(e: React.FormEvent) {
+    e.preventDefault();
+    if (!configured) {
+      toast("Supabase Auth environment variables are not configured.", "error");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const supabase = createSupabaseBrowserClient();
+      if (passwordIntent === "signin") {
+        const { error } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+        if (error) throw error;
+        toast("Signed in successfully!", "success");
+        router.push(nextPath);
+        router.refresh();
+      } else {
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(
+              nextPath
+            )}`,
+          },
+        });
+        if (error) throw error;
+        if (data.session) {
+          toast("Account created and signed in!", "success");
+          router.push(nextPath);
+          router.refresh();
+        } else {
+          toast(
+            "Account created! Check your email to confirm before signing in.",
+            "success"
+          );
+          setPasswordIntent("signin");
+        }
+      }
+    } catch (err) {
+      toast(
+        err instanceof Error ? err.message : "Authentication failed",
+        "error"
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
 
   async function handleSendOtp(e: React.FormEvent) {
     e.preventDefault();
@@ -79,7 +136,7 @@ function LoginForm() {
 
   async function handleGoogleLogin() {
     if (!configured) {
-      toast("Supabase Auth is not configured in .env.local yet.", "error");
+      toast("Supabase Auth environment variables are not configured.", "error");
       return;
     }
     const supabase = createSupabaseBrowserClient();
@@ -108,7 +165,94 @@ function LoginForm() {
           </p>
         </div>
 
-        {step === "email" ? (
+        {/* Auth Mode Switcher */}
+        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/40 border border-white/10 text-xs font-medium">
+          <button
+            type="button"
+            onClick={() => {
+              setAuthMode("password");
+              setStep("email");
+            }}
+            className={`py-2 rounded-lg transition-colors ${
+              authMode === "password"
+                ? "bg-[#e6b85c] text-[#07070a] font-bold"
+                : "text-zinc-400 hover:text-white"
+            }`}
+          >
+            Password
+          </button>
+          <button
+            type="button"
+            onClick={() => setAuthMode("otp")}
+            className={`py-2 rounded-lg transition-colors ${
+              authMode === "otp"
+                ? "bg-[#e6b85c] text-[#07070a] font-bold"
+                : "text-zinc-400 hover:text-white"
+            }`}
+          >
+            Email OTP / Link
+          </button>
+        </div>
+
+        {authMode === "password" ? (
+          <form onSubmit={handlePasswordAuth} className="space-y-4">
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-zinc-300">
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3.5" />
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@college.edu"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#e6b85c]"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-zinc-300">
+                Password
+              </label>
+              <div className="relative">
+                <KeyRound className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3.5" />
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-black/40 border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#e6b85c]"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-[#f6d98e] to-[#d9a23b] text-[#07070a] font-semibold text-sm hover:brightness-110 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+            >
+              {loading && <Loader2 className="w-4 h-4 animate-spin" />}
+              {passwordIntent === "signin" ? "Sign In" : "Create Account"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                setPasswordIntent((i) => (i === "signin" ? "signup" : "signin"))
+              }
+              className="w-full text-xs text-zinc-400 hover:text-white"
+            >
+              {passwordIntent === "signin"
+                ? "New here? Create an account"
+                : "Already have an account? Sign in"}
+            </button>
+          </form>
+        ) : step === "email" ? (
           <form onSubmit={handleSendOtp} className="space-y-4">
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-zinc-300">
@@ -139,8 +283,10 @@ function LoginForm() {
         ) : (
           <form onSubmit={handleVerifyOtp} className="space-y-4">
             <div className="rounded-xl bg-[#e6b85c]/10 border border-[#e6b85c]/30 p-3.5 text-xs text-zinc-200 leading-relaxed">
-              We sent a sign-in email to <strong className="text-[#f5d388]">{email}</strong>.
-              Click the <strong>Sign in</strong> link in that email to log in instantly, or enter the 6-digit OTP code below if enabled.
+              We sent a sign-in email to{" "}
+              <strong className="text-[#f5d388]">{email}</strong>. Click the{" "}
+              <strong>Sign in</strong> link in that email to log in instantly,
+              or enter the 6-digit OTP code below if enabled.
             </div>
             <div className="space-y-1.5">
               <label className="text-xs font-medium text-zinc-300">
