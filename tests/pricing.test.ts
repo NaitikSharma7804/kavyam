@@ -12,7 +12,7 @@ const baseEvent: EventRecord = {
   subtitle: null,
   performer_name: "Manhar Seth",
   performer_bio: null,
-  venue: "VKT Hall",
+  venue: "Vivekanand Auditorium MIT-WPU Kothrud Pune",
   venue_address: null,
   event_date: "2026-12-20T18:30:00+05:30",
   doors_open_label: "5:45 PM IST",

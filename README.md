@@ -1,6 +1,6 @@
 # Funkaar Events — Live Auditorium Ticket Booking Platform
 
-A full-stack, mobile-first, BookMyShow-style event ticket booking website built for **Funkaar** (the college art & creativity club) for **An Evening with Manhar Seth** at **VKT Hall**.
+A full-stack, mobile-first, BookMyShow-style event ticket booking website built for **Funkaar** (the college art & creativity club) for **An Evening with Manhar Seth** at **Vivekanand Auditorium MIT-WPU Kothrud Pune**.
 
 ## Key Features
 - **Cinematic Dark + Gold Landing Page**: Live event countdown, real-time "seats filling" progress bar, Early Bird offer banner, About Funkaar, About Manhar Seth, Venue details, and FAQ accordion.
@@ -54,15 +54,10 @@ cp .env.example .env.local
    - *(Optional)* **Google** OAuth: add your Google Client ID/Secret and set redirect URL to `https://your-domain.com/auth/callback`.
 5. Copy `Project URL`, `anon public` key, and `service_role` key into `.env.local`.
 
-### Seed the Event & VKT Hall Seat Matrix
+### Seed the Event & Auditorium Seat Matrix
 Load `.env.local` in your shell and run:
 ```bash
-# PowerShell (loads .env.local then runs seed)
-Get-Content .env.local | ForEach-Object { if ($_ -match '^([^#=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1], $matches[2]) } }; npm run seed
-```
-Or on macOS/Linux:
-```bash
-export $(grep -v '^#' .env.local | xargs) && npm run seed
+npm run seed
 ```
 
 ---
@@ -91,7 +86,7 @@ export $(grep -v '^#' .env.local | xargs) && npm run seed
 
 ---
 
-## 5. Replacing the Placeholder VKT Hall Seat Matrix
+## 5. Replacing the Auditorium Seat Matrix
 
 All rows, aisles, blocked seats, and pricing tiers are driven by [`config/seatMatrix.json`](config/seatMatrix.json):
 - Use numbers (`1, 2, 3...`) for seats and `null` for aisles/gaps.

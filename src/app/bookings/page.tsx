@@ -66,7 +66,7 @@ export default function MyBookingsPage() {
           href="/login?next=/bookings"
           className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#f6d98e] to-[#d9a23b] text-[#07070a] font-bold text-sm"
         >
-          Sign In with Email OTP / Google
+          Sign In to View Bookings
         </Link>
       </div>
     );
@@ -98,7 +98,8 @@ export default function MyBookingsPage() {
             No bookings found yet
           </h2>
           <p className="text-sm text-zinc-400">
-            Grab your Early Bird seats at VKT Hall before they sell out.
+            Grab your Early Bird seats at Vivekanand Auditorium MIT-WPU Kothrud
+            Pune before they sell out.
           </p>
           <Link
             href="/seats"
@@ -142,7 +143,9 @@ export default function MyBookingsPage() {
                 </h3>
 
                 <p className="text-xs text-zinc-400">
-                  {b.events?.venue || "VKT Hall"} •{" "}
+                  {b.events?.venue ||
+                    "Vivekanand Auditorium MIT-WPU Kothrud Pune"}{" "}
+                  •{" "}
                   {b.events?.event_date
                     ? `${formatEventDate(b.events.event_date)} at ${formatEventTime(
                         b.events.event_date

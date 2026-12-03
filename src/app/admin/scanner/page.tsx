@@ -115,7 +115,7 @@ export default function AdminScannerPage() {
           Admin Dashboard
         </Link>
         <span className="text-xs uppercase tracking-widest text-[#e6b85c] font-semibold">
-          VKT Hall Gate Scanner
+          Vivekanand Auditorium Gate Scanner
         </span>
       </div>
 

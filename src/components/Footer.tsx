@@ -18,7 +18,8 @@ export function Footer() {
           </div>
           <p className="text-sm leading-relaxed max-w-md text-zinc-400">
             The College Art &amp; Creativity Club. Curating unforgettable nights
-            of poetry, storytelling, music, and visual expression at VKT Hall.
+            of poetry, storytelling, music, and visual expression at Vivekanand
+            Auditorium MIT-WPU Kothrud Pune.
           </p>
           <div className="flex items-center gap-3 pt-1">
             <a

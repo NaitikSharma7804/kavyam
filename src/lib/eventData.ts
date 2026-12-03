@@ -8,11 +8,13 @@ import {
   isSupabaseAdminConfigured,
 } from "@/lib/supabase/admin";
 import { evaluateEarlyBirdState } from "@/lib/pricing";
+import { seedOrSyncEvent } from "@/lib/seedEvent";
 import { getEffectiveSeatStatus } from "@/lib/utils";
 import type { EventRecord, SeatRecord, SeatTierRecord } from "@/types";
 
 export interface EventSnapshot {
   isLiveDatabase: boolean;
+  fallbackReason?: string;
   event: EventRecord;
   tiers: SeatTierRecord[];
   seats: SeatRecord[];
@@ -28,7 +30,7 @@ export interface EventSnapshot {
   };
 }
 
-function buildFallbackSnapshot(): EventSnapshot {
+function buildFallbackSnapshot(fallbackReason?: string): EventSnapshot {
   const nowIso = new Date().toISOString();
   const eventId = "00000000-0000-0000-0000-000000000001";
   const event: EventRecord = {
@@ -96,6 +98,7 @@ function buildFallbackSnapshot(): EventSnapshot {
 
   return {
     isLiveDatabase: false,
+    fallbackReason,
     event,
     tiers,
     seats,
@@ -114,20 +117,39 @@ function buildFallbackSnapshot(): EventSnapshot {
 
 export async function getEventSnapshot(): Promise<EventSnapshot> {
   if (!isSupabaseAdminConfigured()) {
-    return buildFallbackSnapshot();
+    return buildFallbackSnapshot(
+      "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY."
+    );
   }
 
   try {
     const supabase = createSupabaseAdminClient();
 
-    const { data: event, error: eventErr } = await supabase
+    let { data: event, error: eventErr } = await supabase
       .from("events")
       .select("*")
       .eq("slug", DEFAULT_EVENT_SLUG)
       .maybeSingle();
 
-    if (eventErr || !event) {
-      return buildFallbackSnapshot();
+    if (eventErr) {
+      console.error("Supabase events query error:", eventErr.message);
+      return buildFallbackSnapshot(
+        `Database error: ${eventErr.message}. Run the latest SQL migration & GRANT statements in Supabase.`
+      );
+    }
+
+    // Auto-seed on first load if schema exists but event hasn't been seeded yet
+    if (!event) {
+      await seedOrSyncEvent(supabase);
+      const seededRes = await supabase
+        .from("events")
+        .select("*")
+        .eq("slug", DEFAULT_EVENT_SLUG)
+        .maybeSingle();
+      event = seededRes.data;
+      if (!event) {
+        return buildFallbackSnapshot("Event could not be seeded.");
+      }
     }
 
     // Lazily release expired locks so counts and seats stay fresh
@@ -185,6 +207,8 @@ export async function getEventSnapshot(): Promise<EventSnapshot> {
     };
   } catch (err) {
     console.error("Error fetching event snapshot:", err);
-    return buildFallbackSnapshot();
+    return buildFallbackSnapshot(
+      err instanceof Error ? err.message : "Database connection failed."
+    );
   }
 }

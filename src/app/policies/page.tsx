@@ -17,7 +17,8 @@ export default function PoliciesPage() {
           Terms, Refund &amp; Privacy Policies
         </h1>
         <p className="text-sm text-zinc-400">
-          Funkaar Art &amp; Creativity Club • VKT Hall Ticketed Events
+          Funkaar Art &amp; Creativity Club • Vivekanand Auditorium MIT-WPU
+          Kothrud Pune
         </p>
       </div>
 
@@ -27,8 +28,9 @@ export default function PoliciesPage() {
         </h2>
         <ul className="list-disc pl-5 space-y-2 text-sm text-zinc-300 leading-relaxed">
           <li>
-            Entry to VKT Hall requires a valid Funkaar e-ticket QR code and a
-            valid college or government-issued photo ID.
+            Entry to Vivekanand Auditorium MIT-WPU Kothrud Pune requires a
+            valid Funkaar e-ticket QR code and a valid college or
+            government-issued photo ID.
           </li>
           <li>
             Each QR pass admits the exact number of seats listed on the ticket
@@ -69,9 +71,9 @@ export default function PoliciesPage() {
         <p className="text-sm text-zinc-300 leading-relaxed">
           We collect only the attendee details (name, email, phone number,
           college/organization, and optional roll number) required to issue your
-          e-ticket, send confirmation emails, and verify entry at VKT Hall.
-          Payment card/UPI credentials are handled securely by Razorpay and
-          never stored on our servers.
+          e-ticket, send confirmation emails, and verify entry at Vivekanand
+          Auditorium MIT-WPU Kothrud Pune. Payment card/UPI credentials are
+          handled securely by Razorpay and never stored on our servers.
         </p>
       </section>
     </div>

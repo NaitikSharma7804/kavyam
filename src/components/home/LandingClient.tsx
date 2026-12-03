@@ -48,8 +48,8 @@ function getCountdown(targetIso: string): CountdownParts {
 
 const FAQS = [
   {
-    q: "What is the entry procedure at VKT Hall?",
-    a: "Bring your official Funkaar PDF e-ticket (on phone or printed) along with a valid college/government photo ID. Our team will scan the QR code at the VKT Hall entrance.",
+    q: "What is the entry procedure at Vivekanand Auditorium MIT-WPU Kothrud Pune?",
+    a: "Bring your official Funkaar PDF e-ticket (on phone or printed) along with a valid college/government photo ID. Our team will scan the QR code at the Vivekanand Auditorium entrance.",
   },
   {
     q: "When do the gates open and when should I arrive?",
@@ -339,8 +339,8 @@ export function LandingClient({
                 across all tiers for the first {event.early_bird_limit} seats —{" "}
                 <strong className="text-white">
                   {stats.remainingEarlyBirdSeats} left
-                </strong>
-                .
+                </strong>{" "}
+                — grab yours at Vivekanand Auditorium MIT-WPU Kothrud Pune!
               </span>
             </div>
             <Link

@@ -110,7 +110,7 @@ function BookingSuccessContent() {
           <strong className="text-[#f5d388]">
             {data.events?.performer_name || "Manhar Seth"}
           </strong>{" "}
-          at {data.events?.venue || "VKT Hall"}.
+          at {data.events?.venue || "Vivekanand Auditorium MIT-WPU Kothrud Pune"}.
         </p>
       </motion.div>
 
@@ -142,7 +142,7 @@ function BookingSuccessContent() {
               <span className="text-xs text-zinc-400 block">Venue</span>
               <span className="font-semibold text-white flex items-center gap-1.5 mt-0.5">
                 <MapPin className="w-3.5 h-3.5 text-[#e6b85c]" />
-                {data.events?.venue || "VKT Hall"}
+                {data.events?.venue || "Vivekanand Auditorium MIT-WPU Kothrud Pune"}
               </span>
             </div>
             <div>

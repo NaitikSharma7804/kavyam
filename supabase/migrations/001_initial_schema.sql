@@ -1,5 +1,5 @@
 -- ============================================================================
--- Funkaar Events (VKT Hall) - Initial Database Schema, RLS, and Atomic RPCs
+-- Funkaar Events (Vivekanand Auditorium MIT-WPU Kothrud Pune) - Initial Schema
 -- ============================================================================
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
@@ -62,8 +62,8 @@ CREATE TABLE IF NOT EXISTS public.events (
   subtitle TEXT,
   performer_name TEXT NOT NULL,
   performer_bio TEXT,
-  venue TEXT NOT NULL DEFAULT 'VKT Hall',
-  venue_address TEXT DEFAULT 'MIT-WPU Vivekanand Auditorium Pune',
+  venue TEXT NOT NULL DEFAULT 'Vivekanand Auditorium MIT-WPU Kothrud Pune',
+  venue_address TEXT DEFAULT 'Vivekanand Auditorium MIT-WPU Kothrud Pune',
   event_date TIMESTAMPTZ NOT NULL,
   doors_open_label TEXT DEFAULT '5:45 PM IST',
   early_bird_cutoff TIMESTAMPTZ,
@@ -602,6 +602,19 @@ BEGIN
   );
 END;
 $$;
+
+-- ============================================================================
+-- TABLE & FUNCTION GRANTS (required for Supabase API roles)
+-- ============================================================================
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+
+GRANT SELECT ON public.events, public.seat_tiers, public.seats TO anon, authenticated;
+GRANT SELECT, UPDATE ON public.profiles TO authenticated;
+GRANT SELECT ON public.bookings, public.booking_seats TO authenticated;
+
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO anon, authenticated, service_role;
 
 -- Optional scheduled cleanup via pg_cron (if enabled in Supabase Dashboard -> Extensions):
 -- SELECT cron.schedule('release-expired-seat-locks', '* * * * *', $$SELECT public.release_expired_locks();$$);

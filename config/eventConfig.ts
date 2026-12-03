@@ -6,7 +6,8 @@ export const DEFAULT_EVENT_SLUG = "kavyam-manhar-seth-2026";
 export const DEFAULT_EVENT_CONFIG = {
   slug: DEFAULT_EVENT_SLUG,
   title: "Funkaar Presents: Kavyam — An Evening with Manhar Seth",
-  subtitle: "Poetry, Stand-Up & Storytelling Live at VKT Hall",
+  subtitle:
+    "Poetry, Stand-Up & Storytelling Live at Vivekanand Auditorium MIT-WPU Kothrud Pune",
   performerName: "Manhar Seth",
   performerTitle: "Poet, Comedian & Storyteller",
   performerBio:
@@ -15,8 +16,8 @@ export const DEFAULT_EVENT_CONFIG = {
   organizerTagline: "The Art & Creativity Club",
   aboutClub:
     "We aim to be a hub of creativity and innovation, where artists are free to explore new creative horizons, challenging conventions or pushing boundaries in their various art forms. We aim to create a dynamic and inclusive community that celebrates the richness of artistic expression, promoting meaningful connections between artists from all backgrounds through diversity, cooperation and interdisciplinary approaches.",
-  venueName: "VKT Hall",
-  venueAddress: "MIT-WPU Vivekanand Auditorium Pune",
+  venueName: "Vivekanand Auditorium MIT-WPU Kothrud Pune",
+  venueAddress: "Vivekanand Auditorium MIT-WPU Kothrud Pune",
   eventDateIso: "2026-12-20T18:30:00+05:30",
   doorsOpenTime: "5:45 PM IST",
   showStartTime: "6:30 PM IST",

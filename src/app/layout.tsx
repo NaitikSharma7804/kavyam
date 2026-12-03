@@ -5,12 +5,14 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Funkaar Presents: Kavyam — An Evening with Manhar Seth | VKT Hall",
+  title:
+    "Funkaar Presents: Kavyam — An Evening with Manhar Seth | Vivekanand Auditorium MIT-WPU Kothrud Pune",
   description:
-    "Book live seats at VKT Hall for Funkaar's flagship evening with Manhar Seth. Real-time BookMyShow-style seat selection, instant QR e-tickets, and Early Bird pricing.",
+    "Book live seats at Vivekanand Auditorium MIT-WPU Kothrud Pune for Funkaar's flagship evening with Manhar Seth. Real-time seat selection, instant QR e-tickets, and Early Bird pricing.",
   openGraph: {
     title: "Funkaar Presents: An Evening with Manhar Seth",
-    description: "Live at VKT Hall. Early Bird seats starting ₹400.",
+    description:
+      "Live at Vivekanand Auditorium MIT-WPU Kothrud Pune. Early Bird seats starting ₹400.",
     type: "website",
   },
 };

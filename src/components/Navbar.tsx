@@ -85,8 +85,8 @@ export function Navbar() {
             <span className="font-display text-lg font-bold tracking-tight text-white">
               FUNKAAR
             </span>
-            <span className="block text-[10px] uppercase tracking-[0.22em] text-[#e6b85c]">
-              VKT Hall • Live
+            <span className="block text-[10px] uppercase tracking-[0.18em] text-[#e6b85c]">
+              MIT-WPU Pune • Live
             </span>
           </div>
         </Link>
@@ -216,7 +216,7 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="w-full text-center px-4 py-2.5 rounded-xl text-sm font-medium border border-white/10 text-zinc-200"
               >
-                Sign In / OTP
+                Sign In
               </Link>
             )}
           </div>

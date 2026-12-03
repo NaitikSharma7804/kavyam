@@ -689,10 +689,17 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="space-y-1.5 min-w-[600px]">
+            <div className="space-y-1.5 min-w-[640px]">
               {SEAT_MATRIX_CONFIG.rows.map((rowCfg) => (
-                <div key={rowCfg.row} className="flex items-center gap-1.5">
-                  <span className="w-5 text-[11px] font-mono-code text-zinc-500">
+                <div
+                  key={rowCfg.row}
+                  className={`flex items-center justify-center gap-1.5 ${
+                    rowCfg.row === "UA"
+                      ? "pt-4 mt-3 border-t border-[#e6b85c]/30"
+                      : ""
+                  }`}
+                >
+                  <span className="w-7 text-right text-[11px] font-mono-code text-zinc-500">
                     {rowCfg.row}
                   </span>
                   {rowCfg.seats.map((num, idx) => {

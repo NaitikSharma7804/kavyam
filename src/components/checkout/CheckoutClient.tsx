@@ -282,8 +282,8 @@ export function CheckoutClient({ event }: { event: EventRecord }) {
           No seats selected yet
         </h1>
         <p className="text-sm text-zinc-400 max-w-md">
-          Pick your seats on the VKT Hall map first. We hold your seats for 8
-          minutes while you complete payment.
+          Pick your seats on the Vivekanand Auditorium MIT-WPU Kothrud Pune map
+          first. We hold your seats for 8 minutes while you complete payment.
         </p>
         <Link
           href="/seats"
@@ -467,7 +467,8 @@ export function CheckoutClient({ event }: { event: EventRecord }) {
               >
                 Terms &amp; Conditions and Refund Policy
               </Link>
-              , and confirm I will carry a valid photo ID to VKT Hall.
+              , and confirm I will carry a valid photo ID to Vivekanand
+              Auditorium MIT-WPU Kothrud Pune.
             </span>
           </label>
           {fieldErrors.acceptedTerms && (

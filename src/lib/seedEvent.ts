@@ -44,18 +44,33 @@ export async function seedOrSyncEvent(supabase: SupabaseClient) {
     eventId = created.id;
   } else {
     eventId = existingEvent.id;
+    const updates: Record<string, string> = {};
+    if (
+      !existingEvent.venue ||
+      existingEvent.venue === "VKT Hall"
+    ) {
+      updates.venue = DEFAULT_EVENT_CONFIG.venueName;
+    }
     if (
       !existingEvent.venue_address ||
-      existingEvent.venue_address === "Main Campus Auditorium Complex, VKT Hall"
+      existingEvent.venue_address === "Main Campus Auditorium Complex, VKT Hall" ||
+      existingEvent.venue_address === "MIT-WPU Vivekanand Auditorium Pune"
     ) {
-      await supabase
-        .from("events")
-        .update({ venue_address: DEFAULT_EVENT_CONFIG.venueAddress })
-        .eq("id", eventId);
+      updates.venue_address = DEFAULT_EVENT_CONFIG.venueAddress;
+    }
+    if (
+      existingEvent.subtitle &&
+      existingEvent.subtitle.includes("VKT Hall")
+    ) {
+      updates.subtitle = DEFAULT_EVENT_CONFIG.subtitle;
+    }
+    if (Object.keys(updates).length > 0) {
+      await supabase.from("events").update(updates).eq("id", eventId);
     }
   }
 
-  // 2. Upsert seat tiers from /config/seatMatrix.json
+  // 2. Upsert seat tiers from /config/seatMatrix.json and remove obsolete tiers
+  const activeTierKeys = SEAT_MATRIX_CONFIG.tiers.map((t) => t.id);
   const tiersPayload = SEAT_MATRIX_CONFIG.tiers.map((t) => ({
     event_id: eventId,
     tier_key: t.id,
@@ -75,17 +90,31 @@ export async function seedOrSyncEvent(supabase: SupabaseClient) {
     throw new Error(`Failed to upsert seat tiers: ${tierError.message}`);
   }
 
+  const { data: existingTiers } = await supabase
+    .from("seat_tiers")
+    .select("id, tier_key")
+    .eq("event_id", eventId);
+
+  const staleTierIds = (existingTiers || [])
+    .filter((t) => !activeTierKeys.includes(t.tier_key))
+    .map((t) => t.id);
+
+  if (staleTierIds.length > 0) {
+    await supabase.from("seat_tiers").delete().in("id", staleTierIds);
+  }
+
   // 3. Build seat records from /config/seatMatrix.json
   const blockedSet = new Set(SEAT_MATRIX_CONFIG.blockedSeats || []);
   const { data: existingSeats } = await supabase
     .from("seats")
-    .select("label, status")
+    .select("id, label, status")
     .eq("event_id", eventId);
 
   const existingStatusMap = new Map(
     (existingSeats || []).map((s) => [s.label, s.status])
   );
 
+  const activeSeatLabels = new Set<string>();
   const seatsToUpsert: Array<{
     event_id: string;
     row_label: string;
@@ -100,11 +129,16 @@ export async function seedOrSyncEvent(supabase: SupabaseClient) {
     rowObj.seats.forEach((seatNum, colIdx) => {
       if (seatNum === null) return;
       const label = `${rowObj.row}${seatNum}`;
+      activeSeatLabels.add(label);
       const existingStatus = existingStatusMap.get(label);
 
       // Never overwrite booked or actively locked seats during sync
       let status = existingStatus || "available";
-      if (!existingStatus || existingStatus === "available" || existingStatus === "blocked") {
+      if (
+        !existingStatus ||
+        existingStatus === "available" ||
+        existingStatus === "blocked"
+      ) {
         status = blockedSet.has(label) ? "blocked" : "available";
       }
 
@@ -118,6 +152,18 @@ export async function seedOrSyncEvent(supabase: SupabaseClient) {
         status,
       });
     });
+  }
+
+  // Remove old seats no longer in seatMatrix.json (only if not booked)
+  const staleSeatIds = (existingSeats || [])
+    .filter((s) => !activeSeatLabels.has(s.label) && s.status !== "booked")
+    .map((s) => s.id);
+
+  for (let i = 0; i < staleSeatIds.length; i += 200) {
+    await supabase
+      .from("seats")
+      .delete()
+      .in("id", staleSeatIds.slice(i, i + 200));
   }
 
   // Batch upsert in chunks of 200

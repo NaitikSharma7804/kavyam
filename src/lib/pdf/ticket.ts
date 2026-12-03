@@ -152,16 +152,29 @@ export async function generateTicketPdf(params: {
     font: fontBold,
     color: muted,
   });
-  page.drawText(event.venue, {
+  const venueDisplay =
+    event.venue.length > 28 ? event.venue.slice(0, 28) : event.venue;
+  const venueSub =
+    event.venue.length > 28 ? event.venue.slice(28).trim() : "";
+  page.drawText(venueDisplay, {
     x: leftX,
-    y: height - 156,
-    size: 11,
+    y: height - 155,
+    size: 9.5,
     font: fontBold,
     color: white,
   });
+  if (venueSub) {
+    page.drawText(venueSub, {
+      x: leftX,
+      y: height - 166,
+      size: 8.5,
+      font: fontRegular,
+      color: muted,
+    });
+  }
 
   page.drawText("DATE & TIME", {
-    x: leftX + 165,
+    x: leftX + 205,
     y: height - 142,
     size: 7.5,
     font: fontBold,
@@ -170,9 +183,9 @@ export async function generateTicketPdf(params: {
   page.drawText(
     `${formatEventDate(event.event_date)} • ${formatEventTime(event.event_date)}`,
     {
-      x: leftX + 165,
+      x: leftX + 205,
       y: height - 156,
-      size: 10.5,
+      size: 10,
       font: fontBold,
       color: white,
     }
@@ -329,8 +342,8 @@ export async function generateTicketPdf(params: {
     color: white,
   });
 
-  page.drawText("SCAN AT VKT HALL GATE", {
-    x: stubCenter - 52,
+  page.drawText("SCAN AT AUDITORIUM GATE", {
+    x: stubCenter - 58,
     y: 66,
     size: 7.5,
     font: fontBold,
