@@ -12,7 +12,6 @@ import {
   Flame,
   Instagram,
   MapPin,
-  Mic2,
   ShieldCheck,
   Sparkles,
   Ticket,
@@ -293,9 +292,16 @@ export function LandingClient({
                 </span>
               </div>
 
-              <div className="my-6 text-center space-y-4">
-                <div className="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-[#e6b85c]/25 to-purple-500/15 border border-[#e6b85c]/40 flex items-center justify-center shadow-inner">
-                  <Mic2 className="w-10 h-10 text-[#f5d388]" />
+              <div className="my-5 text-center space-y-4">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#e6b85c]/30 shadow-lg">
+                  <Image
+                    src="/images/manhar-seth.jpg"
+                    alt={event.performer_name}
+                    fill
+                    priority
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0e0e16] via-transparent to-transparent" />
                 </div>
                 <p className="text-xs uppercase tracking-[0.35em] text-[#e6b85c]">
                   Kavyam &apos;
@@ -376,20 +382,22 @@ export function LandingClient({
       <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] max-w-sm mx-auto rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-[#191624] via-[#101018] to-[#08080c] flex flex-col items-center justify-center p-8 text-center">
-              <div className="w-32 h-32 rounded-full bg-gradient-to-br from-[#e6b85c]/30 to-amber-900/20 border border-[#e6b85c]/40 flex items-center justify-center mb-5">
-                <Mic2 className="w-12 h-12 text-[#f5d388]" />
+            <div className="relative aspect-[4/5] max-w-sm mx-auto rounded-3xl overflow-hidden border border-[#e6b85c]/25 bg-[#0e0e16] shadow-2xl">
+              <Image
+                src="/images/manhar-seth.jpg"
+                alt={event.performer_name}
+                fill
+                className="object-cover object-top"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/30 to-transparent" />
+              <div className="absolute bottom-0 inset-x-0 p-6 text-center">
+                <p className="font-display text-2xl font-bold text-white">
+                  {event.performer_name}
+                </p>
+                <p className="text-xs uppercase tracking-[0.2em] text-[#e6b85c] mt-1">
+                  {DEFAULT_EVENT_CONFIG.performerTitle}
+                </p>
               </div>
-              <p className="font-display text-2xl font-bold text-white">
-                {event.performer_name}
-              </p>
-              <p className="text-xs uppercase tracking-[0.2em] text-[#e6b85c] mt-1">
-                {DEFAULT_EVENT_CONFIG.performerTitle}
-              </p>
-              <p className="text-xs text-zinc-500 mt-4">
-                Artist photo placeholder — replace in{" "}
-                <code className="text-zinc-400">public/images/</code>
-              </p>
             </div>
           </div>
 
