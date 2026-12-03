@@ -298,7 +298,8 @@ export function LandingClient({
                   <Mic2 className="w-10 h-10 text-[#f5d388]" />
                 </div>
                 <p className="text-xs uppercase tracking-[0.35em] text-[#e6b85c]">
-                  Kavyam &apos;26
+                  Kavyam &apos;
+                  {String(new Date(event.event_date).getFullYear()).slice(-2)}
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
                   {event.performer_name}

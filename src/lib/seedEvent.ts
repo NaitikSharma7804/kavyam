@@ -66,7 +66,8 @@ export async function seedOrSyncEvent(supabase: SupabaseClient) {
     }
     if (
       existingEvent.event_date &&
-      String(existingEvent.event_date).startsWith("2026-12-20")
+      (String(existingEvent.event_date).startsWith("2026-12-20") ||
+        String(existingEvent.event_date).startsWith("2026-01-20"))
     ) {
       updates.event_date = DEFAULT_EVENT_CONFIG.eventDateIso;
       updates.early_bird_cutoff = DEFAULT_EVENT_CONFIG.earlyBirdCutoffIso;

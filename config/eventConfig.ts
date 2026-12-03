@@ -18,7 +18,7 @@ export const DEFAULT_EVENT_CONFIG = {
     "We aim to be a hub of creativity and innovation, where artists are free to explore new creative horizons, challenging conventions or pushing boundaries in their various art forms. We aim to create a dynamic and inclusive community that celebrates the richness of artistic expression, promoting meaningful connections between artists from all backgrounds through diversity, cooperation and interdisciplinary approaches.",
   venueName: "Vivekanand Auditorium MIT-WPU Kothrud Pune",
   venueAddress: "Vivekanand Auditorium MIT-WPU Kothrud Pune",
-  eventDateIso: "2026-01-20T18:30:00+05:30",
+  eventDateIso: "2027-01-20T18:30:00+05:30",
   doorsOpenTime: "5:45 PM IST",
   showStartTime: "6:30 PM IST",
   earlyBirdCutoffIso: null as string | null,
