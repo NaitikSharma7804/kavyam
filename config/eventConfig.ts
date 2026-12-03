@@ -28,8 +28,8 @@ export const DEFAULT_EVENT_CONFIG = {
   seatLockDurationSeconds: 480, // 8 minutes
   convenienceFeePerSeat: 0,
   bookingsOpen: true,
-  contactEmail: "funkaar.club@college.edu",
-  contactPhone: "+91 98765 43210",
+  contactEmail: "funkaar.official@mitwpu.edu.in",
+  contactPhone: "+91 63771 32944",
   socials: {
     instagram: "https://instagram.com/funkaar.club",
     youtube: "https://youtube.com/@funkaar",

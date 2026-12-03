@@ -1,6 +1,7 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Instagram, Mail, Phone, Sparkles, Youtube } from "lucide-react";
+import { Instagram, Mail, Phone, Youtube } from "lucide-react";
 import { DEFAULT_EVENT_CONFIG } from "@/config/eventConfig";
 
 export function Footer() {
@@ -9,9 +10,13 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="md:col-span-2 space-y-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#f6d98e] to-[#c8912d] flex items-center justify-center text-[#07070a]">
-              <Sparkles className="w-4 h-4" />
-            </div>
+            <Image
+              src="/images/funkaar-logo.jpg"
+              alt="Funkaar Logo"
+              width={36}
+              height={36}
+              className="w-9 h-9 rounded-full object-cover bg-white ring-1 ring-[#e6b85c]/40"
+            />
             <span className="font-display text-lg font-bold text-white">
               FUNKAAR
             </span>

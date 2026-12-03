@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   LogOut,
   Menu,
   ShieldCheck,
-  Sparkles,
   Ticket,
   User,
   X,
@@ -78,9 +78,13 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#f6d98e] via-[#e6b85c] to-[#b58934] flex items-center justify-center text-[#07070a] shadow-lg shadow-[#e6b85c]/20 group-hover:scale-105 transition-transform">
-            <Sparkles className="w-4 h-4" />
-          </div>
+          <Image
+            src="/images/funkaar-logo.jpg"
+            alt="Funkaar Logo"
+            width={40}
+            height={40}
+            className="w-10 h-10 rounded-full object-cover bg-white ring-1 ring-[#e6b85c]/40 shadow-lg shadow-[#e6b85c]/15 group-hover:scale-105 transition-transform"
+          />
           <div className="leading-none">
             <span className="font-display text-lg font-bold tracking-tight text-white">
               FUNKAAR

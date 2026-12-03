@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -15,7 +16,6 @@ import {
   ShieldCheck,
   Sparkles,
   Ticket,
-  Users,
   Youtube,
 } from "lucide-react";
 import { DEFAULT_EVENT_CONFIG } from "@/config/eventConfig";
@@ -424,9 +424,13 @@ export function LandingClient({
       {/* ABOUT FUNKAAR SECTION */}
       <section className="py-16 sm:py-20 border-y border-white/[0.06] bg-[#0b0b11]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#f6d98e] to-[#c8912d] flex items-center justify-center text-[#07070a] shadow-lg shadow-[#e6b85c]/20">
-            <Users className="w-7 h-7" />
-          </div>
+          <Image
+            src="/images/funkaar-logo.jpg"
+            alt="Funkaar Logo"
+            width={96}
+            height={96}
+            className="w-20 h-20 sm:w-24 sm:h-24 mx-auto rounded-full object-cover bg-white ring-2 ring-[#e6b85c]/45 shadow-xl shadow-[#e6b85c]/15"
+          />
           <div className="space-y-2">
             <span className="text-xs uppercase tracking-[0.25em] text-[#e6b85c] font-semibold">
               The Organizer
@@ -446,9 +450,9 @@ export function LandingClient({
               className="glass-card px-4 py-2.5 rounded-xl text-sm text-zinc-200 hover:border-[#e6b85c]/40 transition-colors flex items-center gap-2"
             >
               <Instagram className="w-4 h-4 text-[#e6b85c]" />
-              @funkaar.club
+              @funkaar.official_
             </a>
-            <a
+            {/* <a
               href={DEFAULT_EVENT_CONFIG.socials.youtube}
               target="_blank"
               rel="noreferrer"
@@ -456,7 +460,7 @@ export function LandingClient({
             >
               <Youtube className="w-4 h-4 text-[#e6b85c]" />
               Funkaar Media
-            </a>
+            </a> */}
           </div>
         </div>
       </section>
@@ -554,9 +558,8 @@ export function LandingClient({
                     >
                       <span>{item.q}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#e6b85c] shrink-0 transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
+                        className={`w-4 h-4 text-[#e6b85c] shrink-0 transition-transform ${isOpen ? "rotate-180" : ""
+                          }`}
                       />
                     </button>
                     {isOpen && (
