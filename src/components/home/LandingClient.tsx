@@ -15,7 +15,6 @@ import {
   ShieldCheck,
   Sparkles,
   Ticket,
-  Youtube,
 } from "lucide-react";
 import { DEFAULT_EVENT_CONFIG } from "@/config/eventConfig";
 import type { EventSnapshot } from "@/lib/eventData";

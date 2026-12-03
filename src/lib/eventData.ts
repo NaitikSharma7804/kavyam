@@ -125,11 +125,14 @@ export async function getEventSnapshot(): Promise<EventSnapshot> {
   try {
     const supabase = createSupabaseAdminClient();
 
-    let { data: event, error: eventErr } = await supabase
+    const initialEventRes = await supabase
       .from("events")
       .select("*")
       .eq("slug", DEFAULT_EVENT_SLUG)
       .maybeSingle();
+
+    const eventErr = initialEventRes.error;
+    let event = initialEventRes.data;
 
     if (eventErr) {
       console.error("Supabase events query error:", eventErr.message);
